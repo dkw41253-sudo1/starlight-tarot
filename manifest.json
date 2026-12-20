@@ -1,0 +1,21 @@
+{
+  "name": "별빛 타로·사주",
+  "short_name": "별빛 타로",
+  "description": "오늘의 타로 카드 한 장과 12지신·생년월일 사주 기운을 무료로 확인하는 운세 웹앱",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#150F26",
+  "background_color": "#150F26",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

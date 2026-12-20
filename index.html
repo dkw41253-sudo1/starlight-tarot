@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>별빛 타로·사주 | 오늘의 타로 카드 &amp; 띠별 사주 운세</title>
+<meta name="description" content="오늘의 타로 카드 한 장과 12지신·생년월일 사주 기운을 무료로 확인해 보세요. 연속 출석 기록, 행운 숫자·색, 럭키 꿀템까지 한 번에.">
+<meta name="keywords" content="오늘의 타로, 별빛 타로, 사주, 띠별 운세, 오행 운세, 행운의 숫자, 타로 카드">
+<meta name="author" content="꿀템연구소">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#150F26">
+<link rel="canonical" href="https://dkw41253-sudo1.github.io/starlight-tarot/">
+
+<!-- Open Graph / SNS 공유 -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="별빛 타로·사주">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="별빛 타로·사주 | 오늘의 타로 카드 &amp; 띠별 사주 운세">
+<meta property="og:description" content="마음이 끌리는 카드 한 장을 눌러 오늘의 흐름을 확인하세요. 띠와 생년월일로 보는 오늘의 오행 기운, 행운의 숫자와 색, 럭키 꿀템까지 무료로!">
+<meta property="og:url" content="https://dkw41253-sudo1.github.io/starlight-tarot/">
+<meta property="og:image" content="https://dkw41253-sudo1.github.io/starlight-tarot/card-back.jpg">
+<meta property="og:image:width" content="600">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="별빛 타로 카드 뒷면">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="별빛 타로·사주 | 오늘의 타로 카드 &amp; 띠별 사주 운세">
+<meta name="twitter:description" content="마음이 끌리는 카드 한 장을 눌러 오늘의 흐름을 확인하세요. 띠와 생년월일로 보는 오늘의 오행 기운까지 무료로!">
+<meta name="twitter:image" content="https://dkw41253-sudo1.github.io/starlight-tarot/card-back.jpg">
+
+<!-- PWA -->
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="별빛 타로·사주">
+
+<!-- 웹 폰트: Hahmlet (Google Fonts) + Pretendard (jsDelivr) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+/*
+  Three things this page could be:
+  1. A midnight velvet tarot reading table with antique gold foil cards and cream parchment faces.
+  2. A carved wooden fortune-stick cylinder (제비뽑기) resting on a bright red temple desk.
+  3. A frosted brass astrolabe dial set on pale slate stone.
+
+  Chosen: #1 Midnight velvet tarot reading table — deep plum-indigo cloth (#150F26 -> #261844)
+  dusted with warm antique gold (#E8C56E), paired with ivory parchment card faces (#FBF5E8)
+  so Korean readings stay effortless to read (>10:1 contrast).
+*/
+
+:root {
+  --bg-top: #150F26;
+  --bg-mid: #1F1538;
+  --bg-bot: #120C21;
+  --velvet-card: rgba(39, 27, 68, 0.86);
+  --velvet-line: rgba(232, 197, 110, 0.28);
+  --gold: #E8C56E;
+  --gold-soft: #F5DFA0;
+  --gold-dim: rgba(232, 197, 110, 0.14);
+  --cream: #FBF5E8;
+  --cream-sub: #DDD2C0;
+  --ink-dark: #21172E;
+  --ink-muted: #5A4B6C;
+  --accent-rose: #E58C9E;
+  --accent-mint: #7FD1B9;
+  --radius: 18px;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: radial-gradient(ellipse at 50% 0%, #2D1C52 0%, var(--bg-mid) 42%, var(--bg-bot) 100%);
+  background-color: var(--bg-top);
+  color: var(--cream);
+  font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1.5px 1.5px at 14% 18%, rgba(245,223,160,0.55), transparent 60%),
+    radial-gradient(1.2px 1.2px at 82% 12%, rgba(245,223,160,0.45), transparent 60%),
+    radial-gradient(1px 1px at 28% 58%, rgba(255,255,255,0.28), transparent 60%),
+    radial-gradient(1.6px 1.6px at 72% 46%, rgba(245,223,160,0.42), transparent 60%),
+    radial-gradient(1.2px 1.2px at 46% 84%, rgba(245,223,160,0.38), transparent 60%),
+    radial-gradient(1px 1px at 90% 78%, rgba(255,255,255,0.3), transparent 60%);
+  z-index: 0;
+}
+
+.wrap {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 18px 16px calc(32px + env(safe-area-inset-bottom));
+}
+
+/* Header */
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.brand img {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.brand h1 {
+  margin: 0;
+  font-family: Hahmlet, serif;
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--gold-soft);
+  letter-spacing: -0.02em;
+}
+
+.streak-pill {
+  flex-shrink: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--gold-soft);
+  background: var(--gold-dim);
+  border: 1px solid var(--velvet-line);
+  padding: 6px 11px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* Mode tabs */
+.tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  background: rgba(18, 12, 33, 0.65);
+  border: 1px solid var(--velvet-line);
+  padding: 5px;
+  border-radius: 14px;
+  margin-bottom: 20px;
+}
+
+.tab-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--cream-sub);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  min-height: 44px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease, transform 0.1s ease;
+}
+
+.tab-btn.active {
+  background: linear-gradient(135deg, #E8C56E 0%, #CFA243 100%);
+  color: #1D1230;
+}
+
+.tab-btn:active { transform: scale(0.98); }
+
+/* Section lead */
+.lead {
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.lead h2 {
+  margin: 0 0 6px;
+  font-family: Hahmlet, serif;
+  font-size: 22px;
+  color: var(--cream);
+  font-weight: 600;
+}
+
+.lead p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--cream-sub);
+}
+
+/* 3-card velvet spread */
+.deck-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 18px 0 12px;
+  perspective: 900px;
+}
+
+.tarot-slot {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  position: relative;
+  aspect-ratio: 2 / 3;
+  min-height: 140px;
+  transform-style: preserve-3d;
+  transition: transform 0.65s cubic-bezier(.22,.85,.32,1), opacity 0.3s ease;
+}
+
+.tarot-slot:hover { transform: translateY(-4px); }
+.tarot-slot:active { transform: scale(0.96); }
+.tarot-slot.flipped { transform: rotateY(180deg); }
+.tarot-slot.dimmed { opacity: 0.42; pointer-events: none; }
+
+.card-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+  border: 1.5px solid rgba(232, 197, 110, 0.55);
+  box-shadow: 0 10px 24px rgba(0,0,0,0.42);
+}
+
+.card-back {
+  background: #1A1230;
+}
+
+.card-back img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.card-back-label {
+  position: absolute;
+  left: 0; right: 0; bottom: 8px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--gold-soft);
+  text-shadow: 0 1px 4px rgba(0,0,0,0.9);
+  letter-spacing: 0.04em;
+}
+
+.card-front {
+  transform: rotateY(180deg);
+  background: linear-gradient(180deg, #FDF8EE 0%, #F2E7CF 100%);
+  color: var(--ink-dark);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 6px;
+  text-align: center;
+}
+
+.card-front .num {
+  font-family: Hahmlet, serif;
+  font-size: 11px;
+  color: #8A6A28;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.card-front .sym {
+  font-size: 28px;
+  line-height: 1.1;
+  margin-bottom: 6px;
+}
+
+.card-front .name {
+  font-family: Hahmlet, serif;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.hint-row {
+  text-align: center;
+  font-size: 12px;
+  color: var(--gold-soft);
+  opacity: 0.85;
+  margin-bottom: 16px;
+}
+
+/* Revealed parchment reading */
+.reading-card {
+  display: none;
+  background: linear-gradient(180deg, #FCF7EB 0%, #F3E9D4 100%);
+  color: var(--ink-dark);
+  border-radius: var(--radius);
+  border: 1.5px solid var(--gold);
+  padding: 20px 18px;
+  box-shadow: 0 16px 36px rgba(0,0,0,0.42);
+  animation: rise 0.35s ease;
+}
+
+.reading-card.show { display: block; }
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.reading-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(138, 106, 40, 0.25);
+  margin-bottom: 14px;
+}
+
+.reading-sym {
+  font-size: 36px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.reading-head h3 {
+  margin: 0 0 2px;
+  font-family: Hahmlet, serif;
+  font-size: 20px;
+  color: #21172E;
+}
+
+.reading-head .kw {
+  font-size: 13px;
+  color: #7D5E1E;
+  font-weight: 600;
+}
+
+.score-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.score-box {
+  background: rgba(255,255,255,0.65);
+  border: 1px solid rgba(138,106,40,0.2);
+  border-radius: 12px;
+  padding: 8px 6px;
+  text-align: center;
+}
+
+.score-box .lbl {
+  display: block;
+  font-size: 11px;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+.score-box .val {
+  display: block;
+  font-family: Hahmlet, serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: #6B4D12;
+}
+
+.reading-body p {
+  margin: 0 0 11px;
+  font-size: 14.5px;
+  color: #2B203A;
+}
+
+.reading-body strong {
+  color: #6B4D12;
+}
+
+.lucky-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0;
+}
+
+.lucky-chip {
+  font-size: 12.5px;
+  font-weight: 600;
+  background: #EFE3C7;
+  color: #3D2B0D;
+  padding: 6px 10px;
+  border-radius: 999px;
+}
+
+/* Affiliate lucky item box (monetization #1) */
+.lucky-item {
+  margin-top: 14px;
+  padding: 13px 14px;
+  background: #FFFDF8;
+  border: 1px solid rgba(138,106,40,0.3);
+  border-radius: 14px;
+}
+
+.lucky-item-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.lucky-item-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #21172E;
+}
+
+.lucky-item-sub {
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
+.lucky-item a.buy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: 10px;
+  background: #2D1C52;
+  color: var(--gold-soft);
+  text-decoration: none;
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.disclosure {
+  margin: 8px 0 0;
+  font-size: 11px;
+  color: #6B5D7A;
+  line-height: 1.4;
+}
+
+/* Action buttons */
+.btn-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.action-btn {
+  appearance: none;
+  border: 1.5px solid #2D1C52;
+  background: transparent;
+  color: #2D1C52;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  min-height: 44px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.action-btn.primary {
+  background: #2D1C52;
+  color: var(--gold-soft);
+}
+
+.action-btn:active { transform: scale(0.98); }
+
+/* Freemium upsell card (monetization #2) */
+.premium-box {
+  margin-top: 14px;
+  padding: 15px;
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, rgba(49, 32, 87, 0.96), rgba(31, 20, 56, 0.96));
+  border: 1px solid rgba(232, 197, 110, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.premium-box h4 {
+  margin: 0 0 3px;
+  font-family: Hahmlet, serif;
+  font-size: 15px;
+  color: var(--gold-soft);
+}
+
+.premium-box p {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--cream-sub);
+}
+
+.unlock-btn {
+  appearance: none;
+  border: 0;
+  flex-shrink: 0;
+  min-height: 44px;
+  padding: 0 13px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #E8C56E 0%, #CFA243 100%);
+  color: #1D1230;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* Saju panel */
+.panel { display: none; }
+.panel.active { display: block; }
+
+.saju-form {
+  background: var(--velvet-card);
+  border: 1px solid var(--velvet-line);
+  border-radius: var(--radius);
+  padding: 18px 16px;
+  margin-bottom: 16px;
+}
+
+.field-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gold-soft);
+  margin-bottom: 8px;
+}
+
+.zodiac-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 7px;
+  margin-bottom: 14px;
+}
+
+.z-btn {
+  appearance: none;
+  border: 1px solid var(--velvet-line);
+  background: rgba(18, 12, 33, 0.55);
+  color: var(--cream);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  min-height: 44px;
+  border-radius: 11px;
+  cursor: pointer;
+}
+
+.z-btn.active {
+  background: var(--gold);
+  color: #1D1230;
+  border-color: var(--gold);
+}
+
+.birth-input {
+  width: 100%;
+  min-height: 46px;
+  border-radius: 11px;
+  border: 1px solid var(--velvet-line);
+  background: rgba(18, 12, 33, 0.72);
+  color: var(--cream);
+  font-family: inherit;
+  font-size: 15px;
+  padding: 0 12px;
+  margin-bottom: 14px;
+  color-scheme: dark;
+}
+
+.saju-submit {
+  width: 100%;
+  min-height: 48px;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #E8C56E 0%, #CFA243 100%);
+  color: #1D1230;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+/* Ad slot preview (monetization #3) */
+.ad-slot {
+  margin-top: 18px;
+  padding: 13px 14px;
+  border-radius: 14px;
+  border: 1px dashed rgba(232, 197, 110, 0.42);
+  background: rgba(18, 12, 33, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12.5px;
+  color: var(--cream-sub);
+}
+
+.ad-badge {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--gold-soft);
+  border: 1px solid var(--velvet-line);
+  padding: 2px 6px;
+  border-radius: 6px;
+  margin-right: 6px;
+}
+
+.ad-soon {
+  color: var(--gold-soft);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(22px + env(safe-area-inset-bottom));
+  transform: translateX(-50%) translateY(16px);
+  background: rgba(245, 223, 160, 0.96);
+  color: #1D1230;
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 40;
+  white-space: nowrap;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Modal */
+.modal-bg {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 6, 18, 0.78);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 50;
+}
+
+.modal-bg.show { display: flex; }
+
+.modal {
+  width: 100%;
+  max-width: 390px;
+  background: linear-gradient(180deg, #FCF7EB 0%, #F1E5CC 100%);
+  color: var(--ink-dark);
+  border-radius: 20px;
+  border: 1.5px solid var(--gold);
+  padding: 22px 20px;
+}
+
+.modal h3 {
+  margin: 0 0 8px;
+  font-family: Hahmlet, serif;
+  font-size: 20px;
+}
+
+.modal p {
+  margin: 0 0 12px;
+  font-size: 14px;
+  color: #362848;
+}
+
+.modal ul {
+  margin: 0 0 16px;
+  padding-left: 18px;
+  font-size: 13.5px;
+  color: #362848;
+}
+
+.modal li { margin-bottom: 5px; }
+
+.modal-actions {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 8px;
+}
+
+.modal-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  border-radius: 12px;
+  background: #2D1C52;
+  color: var(--gold-soft);
+  text-decoration: none;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+/* Foot owner link */
+.foot-bar {
+  margin-top: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: rgba(245, 223, 160, 0.72);
+}
+
+.foot-bar a {
+  color: var(--gold-soft);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+@media (min-width: 720px) {
+  .wrap { padding-top: 28px; }
+  .brand h1 { font-size: 24px; }
+  .deck-grid { gap: 18px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <img src="icon.png" alt="별빛 타로" width="38" height="38">
+      <div>
+        <h1>별빛 타로·사주</h1>
+      </div>
+    </div>
+    <div class="streak-pill" id="streakPill">오늘도 행운 뽑기</div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="tarot" role="tab">🔮 오늘의 타로</button>
+    <button class="tab-btn" data-tab="saju" role="tab">📅 띠별·사주</button>
+  </nav>
+
+  <!-- TAB 1: TAROT -->
+  <section id="panel-tarot" class="panel active">
+    <div class="lead">
+      <h2 id="todayTitle">카드 한 장을 골라보세요</h2>
+      <p>마음이 끌리는 카드를 누르면 오늘의 흐름이 열려요.</p>
+    </div>
+
+    <div class="deck-grid" id="deckGrid">
+      <button class="tarot-slot" data-slot="0" aria-label="첫 번째 타로 카드">
+        <div class="card-face card-back">
+          <img src="card-back.jpg" alt="타로 카드 뒷면">
+          <span class="card-back-label">Ⅰ · 선택</span>
+        </div>
+        <div class="card-face card-front" id="front-0"></div>
+      </button>
+      <button class="tarot-slot" data-slot="1" aria-label="두 번째 타로 카드">
+        <div class="card-face card-back">
+          <img src="card-back.jpg" alt="타로 카드 뒷면">
+          <span class="card-back-label">Ⅱ · 선택</span>
+        </div>
+        <div class="card-face card-front" id="front-1"></div>
+      </button>
+      <button class="tarot-slot" data-slot="2" aria-label="세 번째 타로 카드">
+        <div class="card-face card-back">
+          <img src="card-back.jpg" alt="타로 카드 뒷면">
+          <span class="card-back-label">Ⅲ · 선택</span>
+        </div>
+        <div class="card-face card-front" id="front-2"></div>
+      </button>
+    </div>
+    <div class="hint-row" id="hintRow">하루 한 번 무료 리딩 · 다시 뽑기도 가능해요</div>
+
+    <article class="reading-card" id="tarotResult"></article>
+
+    <div class="premium-box">
+      <div>
+        <h4>🔒 2027 신년 심층 운세 리포트</h4>
+        <p>월별 금전운 · 이직/사업 타이밍 · 조심할 달</p>
+      </div>
+      <button class="unlock-btn" id="openPremiumBtn">미리보기</button>
+    </div>
+
+    <div class="ad-slot">
+      <div><span class="ad-badge">광고 자리</span>애드핏·애드센스 배너가 여기에 붙어요</div>
+      <span class="ad-soon">광고 준비 중</span>
+    </div>
+  </section>
+
+  <!-- TAB 2: SAJU -->
+  <section id="panel-saju" class="panel">
+    <div class="lead">
+      <h2>오늘의 띠별·오행 운세</h2>
+      <p>띠와 생년월일을 고르면 오늘의 기운 점수가 나와요.</p>
+    </div>
+
+    <div class="saju-form">
+      <span class="field-label">내 띠 선택</span>
+      <div class="zodiac-grid" id="zodiacGrid"></div>
+      <label class="field-label" for="birthDate">양력 생년월일</label>
+      <input class="birth-input" id="birthDate" type="date" value="1994-02-08">
+      <button class="saju-submit" id="sajuBtn">오늘의 사주 기운 보기</button>
+    </div>
+
+    <article class="reading-card" id="sajuResult"></article>
+
+    <div class="ad-slot">
+      <div><span class="ad-badge">광고 자리</span>전면·하단 배너 수익화 영역 (연동 예정)</div>
+      <span class="ad-soon">광고 준비 중</span>
+    </div>
+  </section>
+
+  <div class="foot-bar">
+    <span>※ 재미로 보는 운세입니다 · 제작: 꿀템연구소</span>
+    <a href="https://hshvi.tistory.com/" target="_blank" rel="noopener">블로그 가기 ›</a>
+  </div>
+</div>
+
+<!-- Premium preview modal -->
+<div class="modal-bg" id="premiumModal">
+  <div class="modal">
+    <h3>✨ 2027 신년 심층 운세 (유료 구조 예시)</h3>
+    <p>이 화면은 실제 서비스에서 <strong>1,900원 소액 결제</strong>로 잠금 해제되는 영역 미리보기예요.</p>
+    <ul>
+      <li>월별 금전·재물운 그래프 (1월~12월)</li>
+      <li>직장·사업·부업 대박 타이밍 3곳</li>
+      <li>연애운과 피해야 할 인간관계 패턴</li>
+      <li>나에게 맞는 2027 행운의 컬러·아이템</li>
+    </ul>
+    <div class="modal-actions">
+      <button class="action-btn" id="closeModalBtn">닫기</button>
+      <a class="modal-link" href="https://hshvi.tistory.com/" target="_blank" rel="noopener">제작 블로그 가기</a>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">결과가 복사됐어요!</div>
+
+<script>
+const TAROT_CARDS = [
+  { num: "0", sym: "🎒", name: "바보 (The Fool)", kw: "새 출발 · 가벼운 용기", total: 88, money: 82, love: 85,
+    summary: "고민하던 일을 일단 작게 시작하기 딱 좋은 날이에요. 완벽하게 준비될 때까지 기다리면 타이밍이 지나갑니다.",
+    moneyTxt: "작은 시도나 새 아이디어에서 뜻밖의 실마리가 보여요. 다만 충동 구매만 한 번 더 생각하세요.",
+    loveTxt: "먼저 가볍게 안부를 건네면 대화가 술술 풀려요. 솔직한 농담이 점수 땁니다.",
+    tip: "오늘 떠오른 아이디어는 메모 한 줄이라도 꼭 남겨 두세요.",
+    numLuck: "3, 17", color: "노란색",
+    item: { name: "하루온 군인핫팩 160g", desc: "새 출발엔 몸부터 따뜻하게! 외출 행운템", url: "https://link.coupang.com/a/jByCYNxaVM" }
+  },
+  { num: "I", sym: "🪄", name: "마법사 (The Magician)", kw: "실행력 · 기회 포착", total: 95, money: 94, love: 86,
+    summary: "이미 필요한 재료는 다 손안에 있어요. 오늘은 미뤄 둔 연락·결정을 딱 한 개만 끝내도 큰 흐름이 열립니다.",
+    moneyTxt: "수익화·부업·협상 운이 강하게 들어와요. 결과물을 밖으로 꺼내 보이기 좋은 날!",
+    loveTxt: "적극적인 표현이 통합니다. 말 돌리지 말고 원하는 걸 짧고 분명하게 말하세요.",
+    tip: "오전 중에 가장 중요한 한 가지부터 해치우세요.",
+    numLuck: "1, 10", color: "골드",
+    item: { name: "포첸 2단 쿼츠 히터 LM-FH700", desc: "집중력 높이는 책상 아래 온기 아이템", url: "https://link.coupang.com/a/jA2o2kazzU" }
+  },
+  { num: "II", sym: "🌙", name: "여사제 (The High Priestess)", kw: "직감 · 차분한 관찰", total: 79, money: 76, love: 84,
+    summary: "서두르기보다 한 발짝 물러서서 흐름을 읽기 좋은 날이에요. 남의 말보다 내 첫 직감이 더 정확합니다.",
+    moneyTxt: "큰 지출이나 급한 투자는 하루만 미뤄보세요. 숨겨진 조건을 먼저 확인해야 이득입니다.",
+    loveTxt: "상대방의 짧은 말 뒤에 숨은 진심을 읽게 돼요. 조용한 공감이 큰 위로가 됩니다.",
+    tip: "잠들기 전 10분 스마트폰 내려놓으면 컨디션이 확 달라져요.",
+    numLuck: "2, 11", color: "네이비",
+    item: { name: "홈플래닛 초음파 가습기 4L", desc: "깊은 휴식과 숙면을 돕는 촉촉 행운템", url: "https://link.coupang.com/a/jzXf2VWCeO" }
+  },
+  { num: "III", sym: "👑", name: "여황제 (The Empress)", kw: "풍요 · 돌봄 · 여유", total: 92, money: 90, love: 95,
+    summary: "기분 좋은 소식과 따뜻한 배려가 모이는 날이에요. 나를 먼저 아끼고 챙길수록 주변 운도 따라 올라갑니다.",
+    moneyTxt: "꾸준히 관리해 온 일에서 작지만 기분 좋은 보상이 들어와요.",
+    loveTxt: "매력 지수가 높아요! 감사 표현 한마디가 관계를 훨씬 단단하게 만듭니다.",
+    tip: "따뜻한 음료나 맛있는 한 끼에 나를 위한 투자를 해 보세요.",
+    numLuck: "3, 6", color: "아이보리",
+    item: { name: "한일의료기 탄소열선 전기요", desc: "포근함이 풍요를 부르는 겨울 힐링템", url: "https://link.coupang.com/a/jz3eB268Au" }
+  },
+  { num: "VI", sym: "💞", name: "연인 (The Lovers)", kw: "선택 · 조화 · 케미", total: 89, money: 81, love: 96,
+    summary: "좋은 선택지가 눈앞에 놓이는 날이에요. 억지로 맞추려 하지 말고 마음이 편한 쪽을 고르면 맞습니다.",
+    moneyTxt: "혼자 끙끙대기보다 누군가와 같이 하거나 도움을 받으면 속도가 두 배 빨라져요.",
+    loveTxt: "연애·우정 모두 궁합이 빛나요. 먼저 작은 호의를 베풀면 두 배로 돌아옵니다.",
+    tip: "중요한 선택은 비교 기준 두 개만 적고 결정하세요.",
+    numLuck: "6, 15", color: "로즈핑크",
+    item: { name: "무선 USB 발열 망토 담요", desc: "함께 있어도, 혼자여도 포근한 행운템", url: "https://link.coupang.com/a/jBkNq5zfoa" }
+  },
+  { num: "VII", sym: "⚡", name: "전차 (The Chariot)", kw: "돌파 · 집중 · 승리", total: 91, money: 88, love: 80,
+    summary: "막혀 있던 일이 시원하게 뚫리는 기운이에요! 흔들리지 않고 한 방향으로 밀고 나가면 성과가 납니다.",
+    moneyTxt: "속도전 승부처예요. 미루던 작업·정리·판매를 오늘 끝내 보세요.",
+    loveTxt: "자존심만 살짝 내려놓으면 오해가 금방 풀립니다.",
+    tip: "할 일 목록을 딱 3개만 남기고 나머지는 내일로 넘기세요.",
+    numLuck: "7, 21", color: "딥레드",
+    item: { name: "필립스 보풀제거기 GC-026", desc: "깔끔한 첫인상이 추진력을 높여줘요", url: "https://link.coupang.com/a/jz49XLEasK" }
+  },
+  { num: "IX", sym: "🕯️", name: "은둔자 (The Hermit)", kw: "재충전 · 정리 · 통찰", total: 76, money: 83, love: 72,
+    summary: "사람 많은 곳보다 조용한 내 공간에서 답이 보이는 날이에요. 쓸데없는 지출과 감정을 비우기 좋습니다.",
+    moneyTxt: "안 쓰는 구독·새는 비용을 정리하면 생각보다 큰돈을 아껴요.",
+    loveTxt: "혼자만의 시간이 필요해요. 짧은 답장이 나와도 오해하지 마세요.",
+    tip: "방·책상 한 구석만 5분 정리해도 머리가 맑아집니다.",
+    numLuck: "9, 18", color: "차콜그레이",
+    item: { name: "아텍스 실리콘 문풍지 테이프", desc: "새는 바람도 비용도 꽉 막는 절약템", url: "https://link.coupang.com/a/jCMTU2BWDY" }
+  },
+  { num: "X", sym: "🎡", name: "운명의 수레바퀴", kw: "반전 · 행운 · 타이밍", total: 94, money: 92, love: 87,
+    summary: "분위기가 확 바뀌는 전환점이에요! 예상 못 한 기회나 반가운 연락이 들어올 수 있는 재미있는 하루입니다.",
+    moneyTxt: "작은 행운운이 좋아요. 다만 큰 도박식 투자는 금물, 흐름만 타세요.",
+    loveTxt: "우연한 만남이나 오랜 지인의 연락을 반갑게 받아 보세요.",
+    tip: "오늘은 평소와 다른 길이나 메뉴를 선택해 보세요.",
+    numLuck: "10, 24", color: "에메랄드",
+    item: { name: "조앤제이 패딩수선패치", desc: "갑작스런 작은 사고도 3초 만에 행운으로", url: "https://link.coupang.com/a/jBM4LUE6Oy" }
+  },
+  { num: "XI", sym: "⚖️", name: "정의 (Justice)", kw: "균형 · 명확한 기준", total: 84, money: 86, love: 79,
+    summary: "뿌린 만큼 정직하게 돌아오는 날이에요. 감정에 치우치지 않고 사실대로 판단하면 손해 볼 일이 없습니다.",
+    moneyTxt: "영수증·계약 조건·수수료를 꼼꼼히 챙기면 숨은 이익을 잡아요.",
+    loveTxt: "밀당보다 솔직한 대화가 신뢰를 쌓습니다.",
+    tip: "애매한 약속은 오늘 시간과 조건을 확실히 정하세요.",
+    numLuck: "8, 16", color: "화이트",
+    item: { name: "아텍스 실리콘 문풍지 테이프", desc: "균형 잡힌 실내 온도로 컨디션 관리", url: "https://link.coupang.com/a/jCMTU2BWDY" }
+  },
+  { num: "XIV", sym: "🍵", name: "절제 (Temperance)", kw: "조율 · 안정 · 회복", total: 83, money: 85, love: 84,
+    summary: "무리한 속도보다 꾸준한 페이스가 이기는 날이에요. 일과 휴식 비율을 맞추면 컨디션이 크게 회복됩니다.",
+    moneyTxt: "한 방보다 매일 조금씩 쌓는 습관이 결국 크게 돌아와요.",
+    loveTxt: "부드러운 말투 하나가 하루 전체를 편안하게 만듭니다.",
+    tip: "물 한 잔 먼저 마시고 느긋하게 시작해 보세요.",
+    numLuck: "14, 22", color: "민트",
+    item: { name: "홈플래닛 초음파 가습기 4L", desc: "균형 잡힌 습도로 하루 컨디션 리셋", url: "https://link.coupang.com/a/jzXf2VWCeO" }
+  },
+  { num: "XVII", sym: "⭐", name: "별 (The Star)", kw: "희망 · 회복 · 인기", total: 96, money: 89, love: 93,
+    summary: "오래 기다린 희망의 빛이 보이는 날이에요! 콘텐츠·SNS·소통에서 사람들의 반응이 특히 잘 붙습니다.",
+    moneyTxt: "장기적인 계획에 좋은 신호가 와요. 포기하지 말고 한 걸음 더 가세요.",
+    loveTxt: "호감과 칭찬이 자연스럽게 따라와요. 웃는 얼굴이 최고의 무기입니다.",
+    tip: "오늘 만든 결과물은 꼭 공유해 보세요. 반응이 옵니다!",
+    numLuck: "17, 29", color: "스카이블루",
+    item: { name: "무선 USB 발열 망토 담요", desc: "별빛 같은 포근함으로 밤까지 편안하게", url: "https://link.coupang.com/a/jBkNq5zfoa" }
+  },
+  { num: "XIX", sym: "☀️", name: "태양 (The Sun)", kw: "성공 · 활력 · 대운", total: 99, money: 96, love: 94,
+    summary: "오늘 카드 중 최고 대운! 자신감 있게 움직일수록 결과가 환하게 따라오는 날입니다.",
+    moneyTxt: "노력한 만큼 성과가 눈에 띄게 드러나요. 기분 좋은 수입·혜택운!",
+    loveTxt: "솔직하고 밝은 에너지가 주변 사람들을 끌어당깁니다.",
+    tip: "좋은 기운을 주변에도 한마디 칭찬으로 나눠 보세요.",
+    numLuck: "1, 19", color: "앰버골드",
+    item: { name: "하루온 군인핫팩 160g", desc: "태양 같은 따뜻함으로 하루 종일 활기차게", url: "https://link.coupang.com/a/jByCYNxaVM" }
+  }
+];
+
+const ZODIACS = [
+  { id: "rat", label: "🐭 쥐", elem: "수(水)", msg: "작은 정보가 돈으로 이어지는 날이에요. 메모해 둔 걸 다시 꺼내 보세요." },
+  { id: "ox", label: "🐮 소", elem: "토(土)", msg: "꾸준함이 빛을 발합니다. 급하게 서두르기보다 정석대로 밀고 가세요." },
+  { id: "tiger", label: "🐯 호랑이", elem: "목(木)", msg: "추진력이 최고조! 미뤄 둔 연락이나 도전을 오늘 시작해 보세요." },
+  { id: "rabbit", label: "🐰 토끼", elem: "목(木)", msg: "주변의 따뜻한 도움이 들어와요. 혼자 끙끙대지 말고 가볍게 물어보세요." },
+  { id: "dragon", label: "🐲 용", elem: "토(土)", msg: "생각보다 판이 커질 수 있는 하루! 핵심만 챙기면 크게 유리합니다." },
+  { id: "snake", label: "🐍 뱀", elem: "화(火)", msg: "눈썰미와 감각이 살아나요. 조건 비교·수수료 점검에 딱 좋은 날입니다." },
+  { id: "horse", label: "🐴 말", elem: "화(火)", msg: "에너지가 넘치지만 오후에 살짝 지칠 수 있어요. 휴식 10분 챙기세요." },
+  { id: "sheep", label: "🐑 양", elem: "토(土)", msg: "관계 운이 부드럽게 열려요. 고마웠던 사람에게 짧은 메시지 한 통 추천!" },
+  { id: "monkey", label: "🐵 원숭이", elem: "금(金)", msg: "재치 있는 한마디가 분위기를 바꿉니다. 아이디어 메모 필수!" },
+  { id: "rooster", label: "🐔 닭", elem: "금(金)", msg: "정리 정돈이 곧 재물운이에요. 작은 구멍 하나만 막아도 기분이 상쾌해요." },
+  { id: "dog", label: "🐶 개", elem: "토(土)", msg: "신뢰가 점수 따는 날. 약속 시간과 작은 디테일이 큰 기회를 부릅니다." },
+  { id: "pig", label: "🐷 돼지", elem: "수(水)", msg: "기분 좋은 소식과 먹을 복이 따르는 하루! 충동 지출만 살짝 조절하세요." }
+];
+
+const DIRECTIONS = ["동쪽", "서쪽", "남쪽", "북쪽", "남동쪽", "북서쪽"];
+const COLORS = ["골드", "아이보리", "네이비", "민트", "로즈핑크", "딥레드", "스카이블루"];
+
+function todayKey() {
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
+
+function hashStr(str) {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return Math.abs(h);
+}
+
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => el.classList.remove("show"), 2000);
+}
+
+function updateStreakPill() {
+  const s = parseInt(localStorage.getItem("tarot_streak") || "0", 10);
+  const pill = document.getElementById("streakPill");
+  pill.textContent = s > 0 ? `연속 ${s}일째 ✨` : "오늘도 행운 뽑기";
+}
+
+function bumpStreak() {
+  const today = todayKey();
+  const last = localStorage.getItem("tarot_last_date");
+  if (last === today) { updateStreakPill(); return; }
+  let streak = parseInt(localStorage.getItem("tarot_streak") || "0", 10);
+  if (last) {
+    const diff = (new Date(today) - new Date(last)) / 86400000;
+    streak = diff === 1 ? streak + 1 : 1;
+  } else {
+    streak = 1;
+  }
+  localStorage.setItem("tarot_last_date", today);
+  localStorage.setItem("tarot_streak", String(streak));
+  updateStreakPill();
+}
+
+function pickCardIndices() {
+  const seed = hashStr(todayKey() + Math.random().toString(36).slice(2, 6));
+  const idxs = [];
+  let cur = seed;
+  while (idxs.length < 3) {
+    const pick = cur % TAROT_CARDS.length;
+    if (!idxs.includes(pick)) idxs.push(pick);
+    cur = Math.floor(cur / 3) + 7 + idxs.length * 13;
+  }
+  return idxs;
+}
+
+let currentSpread = pickCardIndices();
+let picked = false;
+
+function renderFronts() {
+  currentSpread.forEach((ci, slot) => {
+    const c = TAROT_CARDS[ci];
+    document.getElementById("front-" + slot).innerHTML = `
+      <span class="num">${c.num}</span>
+      <span class="sym">${c.sym}</span>
+      <span class="name">${c.name.split(" (")[0]}</span>
+    `;
+  });
+}
+
+function renderTarotReading(card) {
+  const shareText = `🔮 별빛 타로·사주 (${todayKey()})\n오늘의 카드: ${card.sym} ${card.name}\n총운 ${card.total}점 · 금전 ${card.money}점 · 연애 ${card.love}점\n"${card.summary}"\n행운 숫자: ${card.numLuck} / 색: ${card.color}`;
+  const el = document.getElementById("tarotResult");
+  el.innerHTML = `
+    <div class="reading-head">
+      <div class="reading-sym">${card.sym}</div>
+      <div>
+        <h3>${card.name}</h3>
+        <div class="kw">${card.kw}</div>
+      </div>
+    </div>
+    <div class="score-row">
+      <div class="score-box"><span class="lbl">총운</span><span class="val">${card.total}점</span></div>
+      <div class="score-box"><span class="lbl">금전·일</span><span class="val">${card.money}점</span></div>
+      <div class="score-box"><span class="lbl">연애·인맥</span><span class="val">${card.love}점</span></div>
+    </div>
+    <div class="reading-body">
+      <p>${card.summary}</p>
+      <p><strong>💰 금전·일</strong> ${card.moneyTxt}</p>
+      <p><strong>💗 연애·인간관계</strong> ${card.loveTxt}</p>
+      <p><strong>✨ 오늘의 한 줄</strong> ${card.tip}</p>
+    </div>
+    <div class="lucky-strip">
+      <span class="lucky-chip">🔢 행운 숫자 ${card.numLuck}</span>
+      <span class="lucky-chip">🎨 행운 색 ${card.color}</span>
+    </div>
+    <div class="lucky-item">
+      <div class="lucky-item-top">
+        <div>
+          <div class="lucky-item-title">🔥 오늘의 럭키 꿀템: ${card.item.name}</div>
+          <div class="lucky-item-sub">${card.item.desc}</div>
+        </div>
+        <a class="buy-btn" href="${card.item.url}" target="_blank" rel="noopener sponsored">보러가기</a>
+      </div>
+      <p class="disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    </div>
+    <div class="btn-row">
+      <button class="action-btn" id="redrawBtn">🔄 다시 뽑기</button>
+      <button class="action-btn primary" id="shareBtn">📋 공유 문구 보기</button>
+    </div>
+    <div id="shareBox" style="display:none;margin-top:10px;padding:11px 12px;border-radius:12px;background:#FFFDF8;border:1px solid rgba(138,106,40,0.3);font-size:12.5px;color:#2B203A;white-space:pre-line;user-select:text;-webkit-user-select:text;"></div>
+  `;
+  el.classList.add("show");
+
+  document.getElementById("redrawBtn").addEventListener("click", resetSpread);
+  document.getElementById("shareBtn").addEventListener("click", () => {
+    const box = document.getElementById("shareBox");
+    box.textContent = shareText;
+    box.style.display = "block";
+    showToast("문구를 길게 눌러 복사하세요!");
+  });
+}
+
+function resetSpread() {
+  picked = false;
+  currentSpread = pickCardIndices();
+  renderFronts();
+  document.querySelectorAll(".tarot-slot").forEach(btn => {
+    btn.classList.remove("flipped", "dimmed");
+  });
+  document.getElementById("tarotResult").classList.remove("show");
+  document.getElementById("todayTitle").textContent = "카드 한 장을 골라보세요";
+  document.getElementById("hintRow").textContent = "마음이 끌리는 카드를 다시 눌러보세요!";
+}
+
+document.querySelectorAll(".tarot-slot").forEach(btn => {
+  btn.addEventListener("click", () => {
+    if (picked) return;
+    picked = true;
+    const slot = parseInt(btn.dataset.slot, 10);
+    const cardIdx = currentSpread[slot];
+    document.querySelectorAll(".tarot-slot").forEach((other, i) => {
+      if (i === slot) other.classList.add("flipped");
+      else other.classList.add("dimmed");
+    });
+    bumpStreak();
+    localStorage.setItem("tarot_last_idx", String(cardIdx));
+    document.getElementById("todayTitle").textContent = "오늘의 카드가 열렸어요";
+    document.getElementById("hintRow").textContent = "아래 결과를 확인하고 친구에게 공유해 보세요 ✨";
+    setTimeout(() => renderTarotReading(TAROT_CARDS[cardIdx]), 280);
+  });
+});
+
+// Tabs
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const t = btn.dataset.tab;
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b === btn));
+    document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === "panel-" + t));
+  });
+});
+
+// Saju zodiac grid
+const zGrid = document.getElementById("zodiacGrid");
+let selectedZodiac = localStorage.getItem("saju_zodiac") || "dog";
+const savedBirth = localStorage.getItem("saju_birth");
+if (savedBirth) document.getElementById("birthDate").value = savedBirth;
+
+function renderZodiacGrid() {
+  zGrid.innerHTML = ZODIACS.map(z =>
+    `<button class="z-btn ${z.id === selectedZodiac ? "active" : ""}" data-z="${z.id}">${z.label}</button>`
+  ).join("");
+  zGrid.querySelectorAll(".z-btn").forEach(b => {
+    b.addEventListener("click", () => {
+      selectedZodiac = b.dataset.z;
+      localStorage.setItem("saju_zodiac", selectedZodiac);
+      renderZodiacGrid();
+    });
+  });
+}
+
+function renderSaju() {
+  const birth = document.getElementById("birthDate").value || "1994-02-08";
+  localStorage.setItem("saju_birth", birth);
+  localStorage.setItem("saju_zodiac", selectedZodiac);
+  const z = ZODIACS.find(x => x.id === selectedZodiac) || ZODIACS[0];
+  const h = hashStr(todayKey() + "|" + birth + "|" + z.id);
+  const total = 74 + (h % 25);
+  const money = 70 + ((h >> 3) % 29);
+  const health = 72 + ((h >> 6) % 26);
+  const dir = DIRECTIONS[h % DIRECTIONS.length];
+  const col = COLORS[(h >> 4) % COLORS.length];
+  const luckItem = TAROT_CARDS[h % TAROT_CARDS.length].item;
+
+  const el = document.getElementById("sajuResult");
+  el.innerHTML = `
+    <div class="reading-head">
+      <div class="reading-sym">${z.label.split(" ")[0]}</div>
+      <div>
+        <h3>${z.label.split(" ")[1]}띠 오늘의 기운</h3>
+        <div class="kw">오행 ${z.elem} · ${todayKey()}</div>
+      </div>
+    </div>
+    <div class="score-row">
+      <div class="score-box"><span class="lbl">종합</span><span class="val">${total}점</span></div>
+      <div class="score-box"><span class="lbl">재물</span><span class="val">${money}점</span></div>
+      <div class="score-box"><span class="lbl">컨디션</span><span class="val">${health}점</span></div>
+    </div>
+    <div class="reading-body">
+      <p>${z.msg}</p>
+      <p><strong>🧭 행운의 방향</strong> ${dir} · <strong>🎨 행운 컬러</strong> ${col}</p>
+    </div>
+    <div class="lucky-item">
+      <div class="lucky-item-top">
+        <div>
+          <div class="lucky-item-title">🍀 기운 올리는 추천템: ${luckItem.name}</div>
+          <div class="lucky-item-sub">${luckItem.desc}</div>
+        </div>
+        <a class="buy-btn" href="${luckItem.url}" target="_blank" rel="noopener sponsored">보러가기</a>
+      </div>
+      <p class="disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    </div>
+  `;
+  el.classList.add("show");
+  bumpStreak();
+}
+
+document.getElementById("sajuBtn").addEventListener("click", renderSaju);
+
+// Modal
+const modal = document.getElementById("premiumModal");
+document.getElementById("openPremiumBtn").addEventListener("click", () => modal.classList.add("show"));
+document.getElementById("closeModalBtn").addEventListener("click", () => modal.classList.remove("show"));
+modal.addEventListener("click", e => { if (e.target === modal) modal.classList.remove("show"); });
+
+// Init (read-only restore, never overwrite saved keys on load)
+renderFronts();
+renderZodiacGrid();
+updateStreakPill();
+
+const lastDate = localStorage.getItem("tarot_last_date");
+const lastIdx = parseInt(localStorage.getItem("tarot_last_idx"), 10);
+if (lastDate === todayKey() && !Number.isNaN(lastIdx) && TAROT_CARDS[lastIdx]) {
+  currentSpread[1] = lastIdx;
+  renderFronts();
+  picked = true;
+  document.querySelectorAll(".tarot-slot").forEach((other, i) => {
+    if (i === 1) other.classList.add("flipped");
+    else other.classList.add("dimmed");
+  });
+  document.getElementById("todayTitle").textContent = "오늘의 카드가 열려 있어요";
+  document.getElementById("hintRow").textContent = "아래 [다시 뽑기]로 새 카드를 볼 수도 있어요";
+  renderTarotReading(TAROT_CARDS[lastIdx]);
+}
+</script>
+</body>
+</html>
