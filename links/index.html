@@ -243,12 +243,35 @@
     box-shadow: var(--shadow);
   }
 
+  .card-main {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .thumb {
+    flex: 0 0 auto;
+    display: block;
+    width: 72px;
+    height: 72px;
+    border-radius: 14px;
+    object-fit: cover;
+    background: var(--cream-deep);
+    box-shadow: 0 3px 10px rgba(90, 58, 30, .14);
+  }
+
+  .card-info {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
   .card-top {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    margin-bottom: 8px;
+    margin-bottom: 6px;
   }
 
   .chip {
@@ -276,7 +299,7 @@
   }
 
   .name {
-    margin: 0 0 8px;
+    margin: 0 0 6px;
     font-size: 16.5px;
     font-weight: 800;
     line-height: 1.38;
@@ -289,7 +312,7 @@
     flex-wrap: wrap;
     align-items: baseline;
     gap: 4px 8px;
-    margin: 0 0 6px;
+    margin: 0;
   }
 
   .price-label {
@@ -455,12 +478,17 @@
     <div class="goods">
 
       <article class="card">
-        <div class="card-top">
-          <span class="chip chip-life">생활꿀템</span>
-          <span class="date">2026.12.21</span>
+        <div class="card-main">
+          <img class="thumb" src="thumbs/post-13.jpg" alt="제일헬스사이언스 꿀잠엔 스팀안대 10매입 상품 연출 이미지" width="72" height="72" loading="eager" decoding="async" fetchpriority="high">
+          <div class="card-info">
+            <div class="card-top">
+              <span class="chip chip-life">생활꿀템</span>
+              <span class="date">2026.12.21</span>
+            </div>
+            <h3 class="name">제일헬스사이언스 꿀잠엔 스팀안대 10매입</h3>
+            <p class="price"><span class="price-label">기준가</span><strong>7,900원</strong><span class="price-note">10매입 · 1매당 790원</span></p>
+          </div>
         </div>
-        <h3 class="name">제일헬스사이언스 꿀잠엔 스팀안대 10매입</h3>
-        <p class="price"><span class="price-label">기준가</span><strong>7,900원</strong><span class="price-note">10매입 · 1매당 790원</span></p>
         <p class="why">평균 45°C · 최대 40분 · 자극 없는 무향 온열 수면안대</p>
         <div class="actions">
           <a class="btn btn-coupang" href="https://link.coupang.com/a/jEMZu6QDLg" target="_blank" rel="noopener sponsored">쿠팡 보기 <span class="arrow" aria-hidden="true">↗</span></a>
@@ -469,12 +497,17 @@
       </article>
 
       <article class="card">
-        <div class="card-top">
-          <span class="chip chip-winter">겨울 필수템</span>
-          <span class="date">2026.12.21</span>
+        <div class="card-main">
+          <img class="thumb" src="thumbs/post-12.jpg" alt="하루온 포그미 붙이는핫팩 50개 상품 연출 이미지" width="72" height="72" loading="eager" decoding="async">
+          <div class="card-info">
+            <div class="card-top">
+              <span class="chip chip-winter">겨울 필수템</span>
+              <span class="date">2026.12.21</span>
+            </div>
+            <h3 class="name">하루온 포그미 붙이는핫팩 50개</h3>
+            <p class="price"><span class="price-label">기준가</span><strong>8,750원</strong><span class="price-note">50개입 · 개당 175원</span></p>
+          </div>
         </div>
-        <h3 class="name">하루온 포그미 붙이는핫팩 50개</h3>
-        <p class="price"><span class="price-label">기준가</span><strong>8,750원</strong><span class="price-note">50개입 · 개당 175원</span></p>
         <p class="why">옷 안쪽에 붙여 두 손은 자유롭게, 개당 175원 패치형 핫팩</p>
         <div class="actions">
           <a class="btn btn-coupang" href="https://link.coupang.com/a/jDGGI5cuVo" target="_blank" rel="noopener sponsored">쿠팡 보기 <span class="arrow" aria-hidden="true">↗</span></a>
@@ -483,12 +516,17 @@
       </article>
 
       <article class="card">
-        <div class="card-top">
-          <span class="chip chip-life">생활꿀템</span>
-          <span class="date">2026.12.20</span>
+        <div class="card-main">
+          <img class="thumb" src="thumbs/post-11.jpg" alt="제이벌룬 크리스마스 산타복 상품 연출 이미지" width="72" height="72" loading="eager" decoding="async">
+          <div class="card-info">
+            <div class="card-top">
+              <span class="chip chip-life">생활꿀템</span>
+              <span class="date">2026.12.20</span>
+            </div>
+            <h3 class="name">제이벌룬 크리스마스 산타복</h3>
+            <p class="price"><span class="price-label">기준가</span><strong>23,000원</strong><span class="price-note">배송비 2,900원</span></p>
+          </div>
         </div>
-        <h3 class="name">제이벌룬 크리스마스 산타복</h3>
-        <p class="price"><span class="price-label">기준가</span><strong>23,000원</strong><span class="price-note">배송비 2,900원</span></p>
         <p class="why">레드 벨벳 망토·모자로 완성하는 2만 원대 크리스마스 산타룩</p>
         <div class="actions">
           <a class="btn btn-coupang" href="https://link.coupang.com/a/jDi2fNz0BE" target="_blank" rel="noopener sponsored">쿠팡 보기 <span class="arrow" aria-hidden="true">↗</span></a>
@@ -497,12 +535,17 @@
       </article>
 
       <article class="card">
-        <div class="card-top">
-          <span class="chip chip-life">생활꿀템</span>
-          <span class="date">2026.12.20</span>
+        <div class="card-main">
+          <img class="thumb" src="thumbs/post-10.jpg" alt="주식회사아텍스 실리콘 외풍차단 틈새차단 문풍지 테이프 상품 연출 이미지" width="72" height="72" loading="lazy" decoding="async">
+          <div class="card-info">
+            <div class="card-top">
+              <span class="chip chip-life">생활꿀템</span>
+              <span class="date">2026.12.20</span>
+            </div>
+            <h3 class="name">주식회사아텍스 실리콘 외풍차단 틈새차단 문풍지 테이프</h3>
+            <p class="price"><span class="price-label">기준가</span><strong>3,000원</strong><span class="price-note">반투명 45mm×5m</span></p>
+          </div>
         </div>
-        <h3 class="name">주식회사아텍스 실리콘 외풍차단 틈새차단 문풍지 테이프</h3>
-        <p class="price"><span class="price-label">기준가</span><strong>3,000원</strong><span class="price-note">반투명 45mm×5m</span></p>
         <p class="why">창틀 틈 찬바람 막는 3천 원대 반투명 실리콘 문풍지</p>
         <div class="actions">
           <a class="btn btn-coupang" href="https://link.coupang.com/a/jCMTU2BWDY" target="_blank" rel="noopener sponsored">쿠팡 보기 <span class="arrow" aria-hidden="true">↗</span></a>
@@ -511,12 +554,17 @@
       </article>
 
       <article class="card">
-        <div class="card-top">
-          <span class="chip chip-life">생활꿀템</span>
-          <span class="date">2026.12.19</span>
+        <div class="card-main">
+          <img class="thumb" src="thumbs/post-09.jpg" alt="조앤제이 초간편 방수 원단 구멍난 패딩수선패치 세트 상품 연출 이미지" width="72" height="72" loading="lazy" decoding="async">
+          <div class="card-info">
+            <div class="card-top">
+              <span class="chip chip-life">생활꿀템</span>
+              <span class="date">2026.12.19</span>
+            </div>
+            <h3 class="name">조앤제이 초간편 방수 원단 구멍난 패딩수선패치 세트</h3>
+            <p class="price"><span class="price-label">기준가</span><strong>3,290원</strong><span class="price-note">타입3, 블랙</span></p>
+          </div>
         </div>
-        <h3 class="name">조앤제이 초간편 방수 원단 구멍난 패딩수선패치 세트</h3>
-        <p class="price"><span class="price-label">기준가</span><strong>3,290원</strong><span class="price-note">타입3, 블랙</span></p>
         <p class="why">패딩에 난 작은 구멍, 3천 원대 응급 수선 패치</p>
         <div class="actions">
           <a class="btn btn-coupang" href="https://link.coupang.com/a/jBM4LUE6Oy" target="_blank" rel="noopener sponsored">쿠팡 보기 <span class="arrow" aria-hidden="true">↗</span></a>
@@ -525,12 +573,17 @@
       </article>
 
       <article class="card">
-        <div class="card-top">
-          <span class="chip chip-winter">겨울 필수템</span>
-          <span class="date">2026.12.19</span>
+        <div class="card-main">
+          <img class="thumb" src="thumbs/post-08.jpg" alt="하루온 군인핫팩 포켓용 대용량 핫팩 160g (30개입) 상품 연출 이미지" width="72" height="72" loading="lazy" decoding="async">
+          <div class="card-info">
+            <div class="card-top">
+              <span class="chip chip-winter">겨울 필수템</span>
+              <span class="date">2026.12.19</span>
+            </div>
+            <h3 class="name">하루온 군인핫팩 포켓용 대용량 핫팩 160g (30개입)</h3>
+            <p class="price"><span class="price-label">기준가</span><strong>12,660원</strong><span class="price-note">30개입 · 개당 422원</span></p>
+          </div>
         </div>
-        <h3 class="name">하루온 군인핫팩 포켓용 대용량 핫팩 160g (30개입)</h3>
-        <p class="price"><span class="price-label">기준가</span><strong>12,660원</strong><span class="price-note">30개입 · 개당 422원</span></p>
         <p class="why">최고 70℃·20시간 표기, 스포츠/레저 베스트 1위 대용량 핫팩</p>
         <div class="actions">
           <a class="btn btn-coupang" href="https://link.coupang.com/a/jByCYNxaVM" target="_blank" rel="noopener sponsored">쿠팡 보기 <span class="arrow" aria-hidden="true">↗</span></a>
@@ -539,12 +592,17 @@
       </article>
 
       <article class="card">
-        <div class="card-top">
-          <span class="chip chip-winter">겨울 필수템</span>
-          <span class="date">2026.12.19</span>
+        <div class="card-main">
+          <img class="thumb" src="thumbs/post-07.jpg" alt="무선 휴대용 극세사 전기담요 1인용 USB 사무실 캠핑용 플란넬 발열 망토 담요 상품 연출 이미지" width="72" height="72" loading="lazy" decoding="async">
+          <div class="card-info">
+            <div class="card-top">
+              <span class="chip chip-winter">겨울 필수템</span>
+              <span class="date">2026.12.19</span>
+            </div>
+            <h3 class="name">무선 휴대용 극세사 전기담요 1인용 USB 사무실 캠핑용 플란넬 발열 망토 담요</h3>
+            <p class="price"><span class="price-label">기준가</span><strong>16,900원</strong><span class="price-note">FY-HW-7536 · 80×150cm 다크그레이</span></p>
+          </div>
         </div>
-        <h3 class="name">무선 휴대용 극세사 전기담요 1인용 USB 사무실 캠핑용 플란넬 발열 망토 담요</h3>
-        <p class="price"><span class="price-label">기준가</span><strong>16,900원</strong><span class="price-note">FY-HW-7536 · 80×150cm 다크그레이</span></p>
         <p class="why">보조배터리만 꽂아 두르는 1만 원대 USB 발열 망토 담요</p>
         <div class="actions">
           <a class="btn btn-coupang" href="https://link.coupang.com/a/jBkNq5zfoa" target="_blank" rel="noopener sponsored">쿠팡 보기 <span class="arrow" aria-hidden="true">↗</span></a>
@@ -553,12 +611,17 @@
       </article>
 
       <article class="card">
-        <div class="card-top">
-          <span class="chip chip-winter">겨울 필수템</span>
-          <span class="date">2026.12.19</span>
+        <div class="card-main">
+          <img class="thumb" src="thumbs/post-06.jpg" alt="포첸 2단 쿼츠 히터 LM-FH700 (화이트) 상품 연출 이미지" width="72" height="72" loading="lazy" decoding="async">
+          <div class="card-info">
+            <div class="card-top">
+              <span class="chip chip-winter">겨울 필수템</span>
+              <span class="date">2026.12.19</span>
+            </div>
+            <h3 class="name">포첸 2단 쿼츠 히터 LM-FH700 (화이트)</h3>
+            <p class="price"><span class="price-label">기준가</span><strong>10,900원</strong><span class="price-note">정가 29,800원 · 63% 쿠폰</span></p>
+          </div>
         </div>
-        <h3 class="name">포첸 2단 쿼츠 히터 LM-FH700 (화이트)</h3>
-        <p class="price"><span class="price-label">기준가</span><strong>10,900원</strong><span class="price-note">정가 29,800원 · 63% 쿠폰</span></p>
         <p class="why">책상 아래 발끝만 데우는 1만 원대 2단 미니 쿼츠 히터</p>
         <div class="actions">
           <a class="btn btn-coupang" href="https://link.coupang.com/a/jA2o2kazzU" target="_blank" rel="noopener sponsored">쿠팡 보기 <span class="arrow" aria-hidden="true">↗</span></a>
@@ -567,12 +630,17 @@
       </article>
 
       <article class="card">
-        <div class="card-top">
-          <span class="chip chip-life">생활꿀템</span>
-          <span class="date">2026.12.18</span>
+        <div class="card-main">
+          <img class="thumb" src="thumbs/post-05.jpg" alt="필립스 보풀제거기 GC-026 (블루) 상품 연출 이미지" width="72" height="72" loading="lazy" decoding="async">
+          <div class="card-info">
+            <div class="card-top">
+              <span class="chip chip-life">생활꿀템</span>
+              <span class="date">2026.12.18</span>
+            </div>
+            <h3 class="name">필립스 보풀제거기 GC-026 (블루)</h3>
+            <p class="price"><span class="price-label">기준가</span><strong>9,520∼10,900원</strong></p>
+          </div>
         </div>
-        <h3 class="name">필립스 보풀제거기 GC-026 (블루)</h3>
-        <p class="price"><span class="price-label">기준가</span><strong>9,520∼10,900원</strong></p>
         <p class="why">겨울 니트 보풀을 1만 원 안팎으로 정리하는 스테디셀러</p>
         <div class="actions">
           <a class="btn btn-coupang" href="https://link.coupang.com/a/jz49XLEasK" target="_blank" rel="noopener sponsored">쿠팡 보기 <span class="arrow" aria-hidden="true">↗</span></a>
@@ -581,12 +649,17 @@
       </article>
 
       <article class="card">
-        <div class="card-top">
-          <span class="chip chip-winter">겨울 필수템</span>
-          <span class="date">2026.12.18</span>
+        <div class="card-main">
+          <img class="thumb" src="thumbs/post-04.jpg" alt="한일의료기 탄소열선 고급 전기요 HL-D205(25) (북극곰) 상품 연출 이미지" width="72" height="72" loading="lazy" decoding="async">
+          <div class="card-info">
+            <div class="card-top">
+              <span class="chip chip-winter">겨울 필수템</span>
+              <span class="date">2026.12.18</span>
+            </div>
+            <h3 class="name">한일의료기 탄소열선 고급 전기요 HL-D205(25) (북극곰)</h3>
+            <p class="price"><span class="price-label">기준가</span><strong>24,900원∼</strong><span class="price-note">S 24,900 · M 27,900 · L 28,900원</span></p>
+          </div>
         </div>
-        <h3 class="name">한일의료기 탄소열선 고급 전기요 HL-D205(25) (북극곰)</h3>
-        <p class="price"><span class="price-label">기준가</span><strong>24,900원∼</strong><span class="price-note">S 24,900 · M 27,900 · L 28,900원</span></p>
         <p class="why">쿠팡 전기요 판매 1위, 2만 원대 탄소열선 전기요</p>
         <div class="actions">
           <a class="btn btn-coupang" href="https://link.coupang.com/a/jz3eB268Au" target="_blank" rel="noopener sponsored">쿠팡 보기 <span class="arrow" aria-hidden="true">↗</span></a>
@@ -595,12 +668,17 @@
       </article>
 
       <article class="card">
-        <div class="card-top">
-          <span class="chip chip-appliance">가전리뷰</span>
-          <span class="date">2026.12.18</span>
+        <div class="card-main">
+          <img class="thumb" src="thumbs/post-03.jpg" alt="홈플래닛 초음파 가습기 4L RD210 (화이트) 상품 연출 이미지" width="72" height="72" loading="lazy" decoding="async">
+          <div class="card-info">
+            <div class="card-top">
+              <span class="chip chip-appliance">가전리뷰</span>
+              <span class="date">2026.12.18</span>
+            </div>
+            <h3 class="name">홈플래닛 초음파 가습기 4L RD210 (화이트)</h3>
+            <p class="price"><span class="price-label">기준가</span><strong>23,690원 내외</strong><span class="price-note">4L · 상부급수</span></p>
+          </div>
         </div>
-        <h3 class="name">홈플래닛 초음파 가습기 4L RD210 (화이트)</h3>
-        <p class="price"><span class="price-label">기준가</span><strong>23,690원 내외</strong><span class="price-note">4L · 상부급수</span></p>
         <p class="why">4L 대용량·상부급수, 상품평 5만 개 넘은 2만 원대 가습기</p>
         <div class="actions">
           <a class="btn btn-coupang" href="https://link.coupang.com/a/jzXf2VWCeO" target="_blank" rel="noopener sponsored">쿠팡 보기 <span class="arrow" aria-hidden="true">↗</span></a>
