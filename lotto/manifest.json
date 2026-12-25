@@ -1,0 +1,27 @@
+{
+  "name": "제1256회 로또 AI 분석실",
+  "short_name": "로또 AI 분석실",
+  "description": "로또 6/45 번호를 무료로 시뮬레이션해 보는 웹앱. 최근 1249~1255회 동행복권 당첨번호 기반 4가지 분석 모드, 5게임 한 장 자동 생성, 번호 고정·제외, 실제 당첨번호 기록과 보관함을 제공합니다. 재미용 시뮬레이션이며 어떤 알고리즘도 당첨 확률을 높이지 않습니다.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0B0F17",
+  "theme_color": "#0B0F17",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
